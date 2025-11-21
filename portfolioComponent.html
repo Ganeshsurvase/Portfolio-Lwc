@@ -1,0 +1,235 @@
+<template>
+  <div class="portfolio-container">
+    <!-- === Top Section === -->
+    <div class="top-section">
+      <div class="bg-shapes">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+      </div>
+
+      <div class="profile-section">
+        <img src={profilePicUrl} alt="Profile" class="profile-pic" />
+        <h1 class="name">{name}</h1>
+        <p class="title">{title}</p>
+        <p class="location">{location}</p>
+
+        <div class="social-icons">
+          <a href={linkedinUrl} target="_blank">
+            <img src={linkedinIconUrl} alt="LinkedIn" class="linkedin-icon" />
+          </a>
+          <a href={trailheadUrl} target="_blank">
+            <img src={trailheadIcon} alt="Trailhead" class="trailhead-icon" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- === Info Section === -->
+    <div class="info-section">
+      <div class="info-grid">
+        <div class="info-item">
+          <strong>Email</strong>
+          <p>{email}</p>
+          <img src={rangerBadgeUrl} alt="Ranger Badge" class="ranger-badge bottom-value" />
+        </div>
+
+        <div class="info-item">
+          <strong>Phone</strong>
+          <p>{phone}</p>
+          <div class="bottom-value">
+            <strong>Badges</strong>
+            <p>{badges}</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <strong>Address</strong>
+          <p>{address}</p>
+          <div class="bottom-value">
+            <strong>Points</strong>
+            <p>{points}</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="download-resume">
+            <strong>Resume Download</strong>
+            <lightning-button-icon
+              icon-name="utility:download"
+              alternative-text="Download Resume"
+              onclick={downloadResume}
+              variant="brand"
+              title="Download Resume"
+            ></lightning-button-icon>
+          </div>
+          <div class="bottom-value">
+            <strong>Trails</strong>
+            <p>{trails}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- === Tabs Section === -->
+    <div class="tabs-container">
+      <!-- Desktop Tabs -->
+      <ul class="tab-list desktop-tabs">
+        <li class={summaryTabClass} data-tab="summary" onclick={handleTabClick}>Summary</li>
+        <li class={workTabClass} data-tab="work" onclick={handleTabClick}>Work Experience</li>
+        <li class={skillsTabClass} data-tab="skills" onclick={handleTabClick}>Skills</li>
+        <li class={educationTabClass} data-tab="education" onclick={handleTabClick}>Education</li>
+        <li class={certTabClass} data-tab="certifications" onclick={handleTabClick}>Certifications</li>
+      </ul>
+
+      <!-- Mobile Tabs -->
+      <ul class="tab-list mobile-tabs">
+        <li class={summaryTabClass} data-tab="summary" onclick={handleTabClick}>Summary</li>
+        <li class={workTabClass} data-tab="work" onclick={handleTabClick}>Work</li>
+        <li class="tab-item more-tab" onclick={toggleDropdown}>
+          More &#9662;
+          <template if:true={showDropdown}>
+            <ul class="dropdown-menu">
+              <li data-tab="skills" onclick={handleDropdownSelect}>Skills</li>
+              <li data-tab="education" onclick={handleDropdownSelect}>Education</li>
+              <li data-tab="certifications" onclick={handleDropdownSelect}>Certifications</li>
+            </ul>
+          </template>
+        </li>
+      </ul>
+    </div>
+
+    <!-- === Tab Content === -->
+     
+    <div class="tab-content">
+      <!-- Summary -->
+      <template if:true={isSummary}>
+        <div class="content-block">
+          <ul class="summary-list">
+            <li>6 months of internship experience in <a>Salesforce.com</a> technology (Apex, Configuration, LWC, FSC, Flows).</li>
+            <li>Delivered high-quality, scalable solutions enhancing customer engagement.</li>
+            <li>Developed key components using APEX, LWC, Aura, and worked closely with client teams on data migration strategies.</li>
+            <li>Leveraged Apex, Lightning Components, and Salesforce APIs to build scalable solutions.</li>
+            <li>Experienced with screen flows, record-triggered flows, and integrations via REST/SOAP APIs.</li>
+          </ul>
+        </div>
+      </template>
+      
+
+      <!-- Work Experience -->
+      <!-- === Work Experience Section === -->
+<template if:true={isWork}>
+  <div class="work-experience-container">
+    <h2 class="section-title">Work Experience</h2>
+
+    <template for:each={processedWorkData} for:item="job">
+      <div key={job.id} class="timeline-item">
+        <div class="header" onclick={toggleJob}> 
+          <div class="icon">
+            <lightning-icon
+              icon-name="utility:work_order_type"
+              size="small"
+              alternative-text="Work">
+            </lightning-icon>
+          </div>
+
+          <div class="left">
+            <p class="job-title">{job.title}</p>
+            <p class="company">{job.company}</p>
+          </div>
+
+          <div class="duration">{job.duration}</div>
+        </div>
+
+        <!-- Expanded Job Details -->
+        <template if:true={job.isExpanded}>
+          <div class="details-box">
+            <ul class="summary-list">
+              <template for:each={job.details} for:item="detail">
+                <li key={detail}>{detail}</li>
+              </template>
+            </ul>
+          </div>
+        </template>
+      </div>
+    </template>
+  </div>
+</template>
+
+
+  
+
+
+   <!-- Expandable Work Grid -->
+    <!-- Expandable Work Grid -->
+    <lightning-tree-grid
+      columns={columns}
+      data={workData}
+      key-field="id"
+      hide-checkbox-column
+      onrowtoggle={handleRowToggle}>
+    </lightning-tree-grid> 
+  </div>
+
+
+
+      <!-- Skills -->
+      <template if:true={isSkills}>
+        <div class="content-block skills-block">
+          <h3>Technical Skills</h3>
+          <div class="skills-tags">
+            <span class="tag">Apex</span>
+            <span class="tag">Lightning Web Components</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">HTML</span>
+            <span class="tag">SOQL</span>
+            <span class="tag">Flows</span>
+          </div>
+
+          <h3>Soft Skills</h3>
+          <div class="skills-tags">
+            <span class="tag soft">Time Management</span>
+            <span class="tag soft">Problem Solving</span>
+            <span class="tag soft">Team Collaboration</span>
+          </div>
+
+          <h3>Tools</h3>
+          <div class="skills-tags">
+            <span class="tag">Workbench</span>
+            <span class="tag">DataLoader</span>
+            <span class="tag">Git</span>
+          </div>
+        </div>
+      </template>
+
+      <!-- Education -->
+      <template if:true={isEducation}>
+        <div class="slds-scrollable_x">
+          <lightning-tree-grid
+            columns={eduGridColumns}
+            data={eduGridData}
+            key-field="name"
+            hide-checkbox-column
+            class="edu-grid"
+          ></lightning-tree-grid>
+        </div>
+      </template>
+
+      <!-- Certifications -->
+      <template if:true={isCertifications}>
+        <div class="content-block certification-section">
+          <h2>Salesforce Certifications</h2>
+          <div class="cert-grid">
+            <div class="cert-card">
+              <img src={certBadge1Url} alt="Certified" class="cert-badge" />
+              <p class="cert-title">Salesforce Certified AI Associate</p>
+            </div>
+            <div class="cert-card">
+              <img src={certBadge2Url} alt="Certified" class="cert-badge" />
+              <p class="cert-title">Salesforce Certified AI Specialist</p>
+            </div>
+          </div>
+        </div>
+      </template>
+    </div>
+  
+</template>

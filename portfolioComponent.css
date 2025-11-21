@@ -1,0 +1,541 @@
+/* ================================
+   Portfolio Component - Responsive
+================================== */
+
+
+.section-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #032d60;
+  border-left: 4px solid #c51b1b;
+  padding-left: 8px;
+}
+
+
+
+/* --- Top Section --- */
+.top-section {
+  position: relative;
+  text-align: center;
+  padding: 2rem 1rem;
+  background-color: #fff;
+}
+
+.bg-shapes .shape {
+  position: absolute;
+  z-index: 0;
+  opacity: 0.3;
+}
+
+.shape1 {
+  width: 200px;
+  height: 200px;
+  background-color: #0aa6a6;
+  border-radius: 50%;
+  top: -50px;
+  left: -50px;
+}
+
+.shape2 {
+  width: 200px;
+  height: 200px;
+  background-color: #f4a261;
+  border-radius: 40% 60% 60% 40%;
+  top: 0;
+  right: -50px;
+}
+
+.profile-section {
+  position: relative;
+  z-index: 1;
+}
+
+.profile-pic {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.name {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-top: 0.5rem;
+}
+
+.title, .location {
+  color: #555;
+}
+
+.social-icons {
+  margin-top: 0.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.linkedin-icon, .trailhead-icon {
+  width: 32px;
+  height: 32px;
+  transition: transform 0.2s ease;
+}
+
+.linkedin-icon:hover,
+.trailhead-icon:hover {
+  transform: scale(1.1);
+}
+
+/* --- Info Section --- */
+.info-section {
+  background-color: #c93f3c;
+  color: #000;
+  padding: 30px 60px;
+  /* border-radius: 8px; */
+  box-sizing: border-box;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: start;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.info-item strong {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.info-item p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.ranger-badge {
+  width: 90px;
+  height: auto;
+  margin-top: 10px;
+}
+
+.download-resume {
+  margin-top: 8px;
+}
+
+/* --- Tabs --- */
+/* === Common Styling kept same as your version === */
+/* --- Tabs Layout --- */
+.tabs-container {
+  background-color: #98a86d;
+  
+  border: 1px solid #08000061;
+  text-align: center;
+  padding: 4px 0;
+}
+
+.tab-list {
+  /* display: flex; */
+  justify-content: left;
+  gap: 5px; 
+  /* list-style: none; */
+  padding: 0;
+  margin: 0;
+}
+
+.tab-item {
+  padding: 10px 14px;
+  /* background: rgba(255,255,255,0.8); */
+  /* border-radius: 6px; */
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.tab-item.active {
+  background: #fff;
+  font-weight: 700;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  list-style: none;
+  padding: 5px 0;
+  width: 160px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.dropdown-menu li {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.dropdown-menu li:hover {
+  background: #f0f0f0;
+}
+
+/* === Desktop vs Mobile === */
+.desktop-tabs { display: flex; }
+.mobile-tabs { display: none; }
+
+@media (max-width: 768px) {
+  .desktop-tabs { display: none; }
+  .mobile-tabs { display: flex; justify-content: space-around; }
+  .tab-item { padding: 8px; font-size: 0.9rem; }
+  .dropdown-menu { right: -20px; }
+}
+
+
+
+
+/* --- Tab Content --- */
+.tab-content {
+  background-color: #fff;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+}
+
+.content-block p, .content-block li {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  
+}
+
+/* --- Skills Section --- */
+.skills-block h3 {
+  background-color: #674b9f;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 6px;
+  margin: 16px 0 12px 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.skills-tag {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tag {
+  background: #059138;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  transition: 0.2s ease-in-out;
+}
+
+.tag:hover {
+  transform: scale(1.05);
+}
+
+/* --- Education Table --- */
+.edu-grid {
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: #fff;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  overflow-x: auto; /* ✅ Prevent cutoff */
+}
+
+lightning-tree-grid {
+  width: 100%;
+  min-width: 400px; /* ✅ Ensures header text fits */
+}
+
+.slds-tree-grid_header {
+  background: #f8f8f8 !important;
+  font-weight: 600 !important;
+  color: #333 !important;
+  text-align: left !important;
+}
+
+.slds-tree-grid__col-header {
+  padding: 10px 12px !important;
+}
+
+.slds-tree-grid__cell {
+  padding: 8px 12px !important;
+}
+
+.slds-scrollable_x {
+  overflow-x: auto !important;
+}
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+
+/* --- Timeline (Work Experience) --- */
+.work-experience-container {
+  margin: 1rem 0;
+  padding: 1rem;
+}
+
+.section-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #032d60;
+  border-left: 4px solid #0bd150;
+  padding-left: 8px;
+}
+
+.timeline-item {
+  border-left: 2px solid #637664;
+  margin-left: 1rem;
+  margin-bottom: 1rem;
+  position: relative;
+  padding-left: 1rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f3f6f9;
+  border: 1px solid #d8dde6;
+  border-radius: 6px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.header:hover {
+  background: #ededed;
+}
+
+.left {
+  flex: 1;
+}
+
+.job-title {
+  font-weight: 700;
+  color: #5e31ac;
+  margin-bottom: 2px;
+}
+
+.company {
+  color: #444;
+  font-size: 0.9rem;
+}
+
+.duration {
+  font-size: 0.85rem;
+  color: #666;
+  white-space: nowrap;
+}
+
+.details-box {
+  background: #f9fafb;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  margin-top: 0.5rem;
+  padding: 0.7rem 1rem;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.responsibilities {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.responsibilities li {
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.icon {
+  margin-right: 8px;
+  
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* --- Certifications --- */
+.certification-section {
+  padding: 20px;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.cert-card {
+  display: flex;
+  align-items: center;
+  background-color: #ffe680;
+  border-radius: 10px;
+  padding: 10px 15px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.cert-badge {
+  width: 60px;
+  height: 60px;
+  margin-right: 15px;
+}
+
+/* --- Responsive Fixes --- */
+@media (max-width: 1024px) {
+  .info-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .profile-pic {
+    width: 90px;
+    height: 90px;
+  }
+
+  .name {
+    font-size: 1.4rem;
+  }
+
+  .info-section {
+    padding: 20px;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .tab-content {
+    padding: 16px;
+  }
+
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline {
+    padding-left: 25px;
+  }
+
+  .timeline-content {
+    margin-left: 10px;
+  }
+}
+/*  */
+
+/* === Summary List Fix === */
+.summary-list {
+  padding-left: 20px;
+  list-style-type: disc;
+  color: #333;
+  margin-top: 10px;
+}
+
+.summary-list li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+/* === Mobile Fix for Tabs and Content === */
+@media (max-width: 768px) {
+  .tab-content {
+    padding: 16px;
+    overflow-x: hidden;
+  }
+
+  .summary-list {
+    padding-left: 25px;
+    font-size: 0.95rem;
+  }
+
+  .timeline {
+    border-left: 2px solid #c31515;
+    padding-left: 20px;
+  }
+}
+/*  */
+
+/* --- Responsive Tab Design for Mobile --- */
+.more-dropdown {
+  border: none;
+  background: transparent;
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 8px;
+  cursor: pointer;
+  color: #222;
+}
+
+.more-tab {
+  position: relative;
+}
+
+.more-label {
+  font-weight: 600;
+  color: #222;
+  margin-right: 6px;
+}
+
+.more-dropdown:focus {
+  outline: none;
+}
+
+@media (max-width: 768px) {
+  .tab-list {
+    justify-content: space-around;
+    width: 100%;
+  }
+
+  .tab-item {
+    flex: 1;
+    text-align: center;
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+
+  .more-dropdown {
+    font-size: 0.9rem;
+    color: #333;
+     
+  }
+
+  .more-label {
+    font-size: 0.9rem;
+  }
+}
